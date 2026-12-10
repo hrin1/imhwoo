@@ -1,0 +1,52 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.cursor {
+  display: none;
+
+  @include hover-device {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    mix-blend-mode: difference; // 배경에 따라 자동 반전
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.2s;
+  }
+}
+
+.link {
+  width: 44px;
+  height: 44px;
+}
+
+.view {
+  width: 92px;
+  height: 92px;
+  background: $accent;
+  mix-blend-mode: normal;
+}
+
+.label {
+  font-family: $font-en;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.view .label { opacity: 1; }

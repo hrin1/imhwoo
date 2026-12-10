@@ -1,0 +1,147 @@
+export type WorkCategory = "Publishing" | "UI/UX";
+
+export interface Work {
+  slug: string;
+  title: string;
+  desc: string;
+  year: number;
+  category: WorkCategory;
+  stack: string[];
+  period: string;
+  role: string;
+  thumb: string;
+  url?: string;
+}
+
+export const works: Work[] = [
+  {
+    slug: "vista",
+    title: "(주)더썸 비스타",
+    desc: "에이전시 홈페이지 리뉴얼 디자인",
+    year: 2025,
+    category: "Publishing",
+    stack: ["PHP", "GSAP", "Matter.js", "Lenis", "AOS"],
+    period: "1개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/vista.png",
+    url: "http://vista.thesome.com/index_renewal1.php",
+  },
+  {
+    slug: "blingphone",
+    title: "블링폰",
+    desc: "쇼핑몰 디자인 리뉴얼, 신규 컨텐츠 추가",
+    year: 2025,
+    category: "Publishing",
+    stack: ["PHP", "그누보드"],
+    period: "2개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/blingphone.png",
+    url: "http://blingphone.thesome.com/",
+  },
+  {
+    slug: "deri",
+    title: "동양경제연구원",
+    desc: "기존 사이트 디자인 리뉴얼",
+    year: 2025,
+    category: "Publishing",
+    stack: ["PHP", "그누보드"],
+    period: "1개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/deri.png",
+    url: "http://www.deri.or.kr",
+  },
+  {
+    slug: "easysecret",
+    title: "이지시크릿",
+    desc: "헤어 제품, 교육안내 쇼핑몰",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "GSAP", "그누보드"],
+    period: "2개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/easysecret.png",
+    url: "http://es.thesome.com",
+  },
+  {
+    slug: "cladance",
+    title: "클라댄스",
+    desc: "필기노트 판매 쇼핑몰",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "그누보드"],
+    period: "2개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/cladance.png",
+    url: "https://cladance.co.kr",
+  },
+  {
+    slug: "bgcf",
+    title: "부산광역시 글로벌도시재단",
+    desc: "공공재단 기관 웹사이트",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "그누보드", "jQuery", "JavaScript"],
+    period: "4개월",
+    role: "3인 프로젝트 (홈페이지 전반 jQuery·JavaScript, 서브페이지 퍼블리싱)",
+    thumb: "/works/bgcf.png",
+    url: "https://www.bgcf.or.kr/",
+  },
+  {
+    slug: "scisp",
+    title: "(주)SC ISP",
+    desc: "기업 홍보 및 정보 제공 목적의 웹사이트",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "fullpage.js", "그누보드"],
+    period: "1개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/scisp.png",
+    url: "http://scisp.co.kr",
+  },
+  {
+    slug: "lovecare",
+    title: "큰사랑재가복지센터",
+    desc: "기업 홍보 및 정보 제공 목적의 웹사이트",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "AOS", "그누보드"],
+    period: "1개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/lovecare.png",
+    url: "http://lovecaresilver.com",
+  },
+  {
+    slug: "gwangmyeong",
+    title: "광명환경",
+    desc: "기업 홍보 및 정보 제공 목적의 웹사이트",
+    year: 2024,
+    category: "Publishing",
+    stack: ["PHP", "fullpage.js", "그누보드"],
+    period: "1개월",
+    role: "1인 프로젝트 (디자인, 퍼블리싱)",
+    thumb: "/works/gwangmyeong.png",
+    url: "http://busangm.com",
+  },
+  {
+    slug: "pet-talk",
+    title: "Pet talk",
+    desc: "반려동물 커뮤니티 앱 UI/UX 설계",
+    year: 2024,
+    category: "UI/UX",
+    stack: ["Figma", "Illustrator", "Photoshop"],
+    period: "-",
+    role: "UI/UX 디자인",
+    thumb: "/works/pet-talk.png",
+  },
+  {
+    slug: "all-the-recipes",
+    title: "All the Recipes",
+    desc: "레시피 서비스 UI/UX 설계",
+    year: 2023,
+    category: "UI/UX",
+    stack: ["Figma", "Illustrator", "Photoshop"],
+    period: "-",
+    role: "UI/UX 디자인",
+    thumb: "/works/all-the-recipes.png",
+  },
+];

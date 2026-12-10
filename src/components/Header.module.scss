@@ -1,0 +1,74 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none; 
+
+  @include mobile {
+    height: 64px;
+    padding: 0 $gutter-m;
+  }
+}
+
+.logo,
+.link {
+  color: inherit;
+  pointer-events: auto; // 링크만 클릭 가능
+}
+
+.logo {
+  font-family: $font-en;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+
+  @include mobile {
+    gap: 20px;
+  }
+}
+
+.link {
+  position: relative;
+  padding: 4px 0;
+  font-family: $font-en;
+  font-weight: 500;
+  font-size: 14px;
+
+  // 호버 시 밑줄이 왼쪽에서 그려짐
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@include hover-device {
+  .link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}

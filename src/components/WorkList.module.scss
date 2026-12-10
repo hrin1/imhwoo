@@ -1,0 +1,194 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+// 프로젝트별 색 (순서대로 1번째, 2번째... 프로젝트에 적용)
+$work-colors: #e8553d, #f0a030, #d9c24a, #4fae7b, #3b9bc4, #5b6fd6, #a45fc2;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  padding: 96px $gutter 40px;
+
+  @include mobile {
+    padding: 80px $gutter-m 24px;
+  }
+}
+
+.head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $line;
+}
+
+.heading {
+  font-family: $font-en;
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.total {
+  font-family: $font-en;
+  font-size: 14px;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+}
+
+// 헤더 구분선이 스크롤 진행도만큼 차오름
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: $accent;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 32px;
+}
+
+// 모든 패널이 같은 자리에 겹쳐 있고, 스크롤로 하나씩 드러남
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  pointer-events: none; // 현재 패널만 클릭 가능
+
+  @include tablet {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 8px;
+  }
+}
+
+.live {
+  pointer-events: auto;
+}
+
+.info {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 8px;
+
+  @include tablet {
+    order: 2;
+  }
+}
+
+.frame {
+  grid-column: 5 / 13;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: $surface;
+
+  @include tablet {
+    order: 1;
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+// 패널 순서대로 프레임 배경색 적용
+@for $i from 1 through length($work-colors) {
+  .panel:nth-child(#{$i}) .frame {
+    background: linear-gradient(90deg, nth($work-colors, $i) 0%, $surface 100%);
+  }
+}
+
+.img {
+  position: absolute;
+  left: 8%; // 좌우를 들여서 프레임 색이 보이게 함
+  top: -10%;
+  width: 84%;
+  height: 120%; // yPercent ±8 이동분 여유
+  object-fit: cover;
+  object-position: top; // 웹페이지 캡처는 상단 기준
+  will-change: transform;
+}
+
+.no {
+  display: block;
+  margin-bottom: 20px;
+  font-family: $font-en;
+  font-size: 14px;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: $font-en;
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 72px);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  transition: color 0.3s;
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: $muted;
+
+  span:last-child {
+    font-family: $font-en;
+  }
+}
+
+@include hover-device {
+  .live:hover .title {
+    color: $accent;
+  }
+}
+
+// 모션 최소화: pin 없이 세로로 쌓인 일반 리스트
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+  }
+  .progress {
+    display: none;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+  }
+
+  .panel {
+    position: relative;
+    inset: auto;
+    pointer-events: auto;
+  }
+
+  .frame {
+    flex: none;
+    align-self: start;
+    aspect-ratio: 16 / 10;
+  }
+}

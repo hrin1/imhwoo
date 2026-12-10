@@ -1,0 +1,91 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 120px $gutter 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+
+  @include mobile { padding: 100px $gutter-m 28px; }
+}
+
+// 가장 긴 줄 "( EXPERIENCES )"이 화면 폭 안에 들어오도록 크기를 잡음
+.title {
+  margin-block: auto;
+  padding-top: 24px;
+  font-family: $font-en;
+  font-weight: 800;
+  font-size: clamp(40px, 10.5vw, 210px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden; 
+  padding-bottom: 0.2em; 
+  margin-bottom: -0.12em;
+  white-space: nowrap;
+}
+
+.char {
+  display: block;
+  height: 0.92em;
+  will-change: transform;
+}
+
+.paren {
+  font-weight: 500;
+  color: $muted;
+}
+
+// 롤링 슬롯: 단어는 겹쳐 쌓고, 폭은 JS가 현재 단어에 맞춰 조절
+.slot {
+  position: relative;
+  width: 5.5em;
+  margin: 0 0.06em;
+  overflow: hidden;
+}
+
+.word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  color: $accent;
+
+  &:not(:first-child) { opacity: 0; } // JS가 준비되기 전에는 첫 단어만 보임
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.role {
+  font-family: $font-en;
+  font-weight: 600;
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  font-family: $font-en;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: right;
+
+  @include mobile { text-align: left; }
+}
+
+.fade { will-change: transform, opacity; }
