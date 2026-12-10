@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import HeroParticles from './HeroParticles';
 import s from './Hero.module.scss';
 
 const WORDS = ['EXPERIENCES', 'INTERFACES', 'CONNECTIONS', 'SOLUTIONS'];
@@ -125,6 +126,7 @@ export default function Hero({ ready }: Props) {
 
   return (
     <section ref={root} id="top" className={s.hero}>
+      <HeroParticles className={s.canvas} />
       <h1
         className={s.title}
         aria-label="I design and build experiences, interfaces, connections and solutions."

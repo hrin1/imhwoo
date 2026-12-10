@@ -1,8 +1,37 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import s from './Header.module.scss';
 
-const Header = () => {
+interface HeaderProps {
+  isLoaded: boolean;
+}
+
+const Header = ({ isLoaded }: HeaderProps) => {
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isLoaded || !headerRef.current) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ctx = gsap.context(() => {
+      if (reduceMotion) {
+        gsap.set(headerRef.current, { yPercent: 0, opacity: 1 });
+        return;
+      }
+
+      gsap.fromTo(
+        headerRef.current,
+        { yPercent: -100, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }
+      );
+    }, headerRef);
+
+    return () => ctx.revert();
+  }, [isLoaded]);
+
   return (
-    <div className={s.header}>
+    <div ref={headerRef} className={s.header}>
       <a href="/" className={s.logo}>
         nhw
       </a>
@@ -18,7 +47,7 @@ const Header = () => {
         </a>
       </nav>
     </div>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;
