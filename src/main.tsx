@@ -5,16 +5,13 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import App from "./App";
 import "@/styles/global.scss";
-import { PageTransitionProvider } from "./components/PageTransition";
 
 gsap.registerPlugin(useGSAP);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <PageTransitionProvider>
-        <App />
-      </PageTransitionProvider>
+      <App />
     </BrowserRouter>
   </StrictMode>
 );

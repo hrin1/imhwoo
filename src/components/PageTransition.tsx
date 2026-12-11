@@ -7,10 +7,12 @@ import {
   type AnchorHTMLAttributes,
   type MouseEvent,
   type ReactNode,
-} from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import gsap from 'gsap';
-import s from './PageTransition.module.scss';
+} from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scrollToTop, scrollToTarget } from "@/hooks/useLenis";
+import s from "./PageTransition.module.scss";
 
 type Go = (to: string, label?: string) => void;
 
@@ -19,27 +21,34 @@ export const usePageTransition = () => useContext(Ctx);
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const cover = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const busy = useRef(false);
   const prevPath = useRef(pathname);
 
-  // 경로가 바뀌면 항상 맨 위에서 시작 (일반 Link, 뒤로 가기 포함)
-  // 첫 마운트(새로고침)는 건너뛰어서 브라우저의 스크롤 복원은 그대로 둠
   useLayoutEffect(() => {
     if (prevPath.current === pathname) return;
     prevPath.current = pathname;
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
+
+    if (hash) {
+      scrollToTarget(hash);
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        scrollToTarget(hash);
+      });
+    } else {
+      scrollToTop();
+    }
+  }, [pathname, hash]);
 
   const go = useCallback<Go>(
-    (to, label = '') => {
+    (to, label = "") => {
       if (busy.current || to === pathname) return;
 
       const el = cover.current;
       const tx = text.current;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (reduce || !el || !tx) {
         navigate(to);
@@ -52,18 +61,18 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       gsap
         .timeline({ onComplete: () => (busy.current = false) })
         // 1) 막이 아래에서 올라와 화면을 덮음
-        .set(el, { visibility: 'visible', yPercent: 100 })
+        .set(el, { visibility: "visible", yPercent: 100 })
         .set(tx, { opacity: 0, y: 24 })
-        .to(el, { yPercent: 0, duration: 0.8, ease: 'expo.inOut' })
-        .to(tx, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.35')
+        .to(el, { yPercent: 0, duration: 0.8, ease: "expo.inOut" })
+        .to(tx, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, "-=0.35")
         // 2) 덮인 상태에서 라우트 교체 (스크롤 초기화는 위 useLayoutEffect가 처리)
         .add(() => {
           navigate(to);
         })
         // 3) 새 페이지가 마운트될 시간 + 이름 노출 후 막이 위로 걷힘
-        .to(tx, { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in' }, '+=0.5')
-        .to(el, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '<0.1')
-        .set(el, { visibility: 'hidden' });
+        .to(tx, { opacity: 0, y: -16, duration: 0.3, ease: "power2.in" }, "+=0.5")
+        .to(el, { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, "<0.1")
+        .set(el, { visibility: "hidden" });
     },
     [navigate, pathname],
   );

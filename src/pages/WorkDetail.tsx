@@ -1,11 +1,11 @@
-import { useRef } from 'react';
-import { useParams } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { works, type Work } from '@/data/works';
-import { TransitionLink } from '@/components/PageTransition';
-import s from './WorkDetail.module.scss';
+import { useRef } from "react";
+import { useParams } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { works, type Work } from "@/data/works";
+import { TransitionLink } from "@/components/PageTransition";
+import s from "./WorkDetail.module.scss";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,7 +15,7 @@ type WorkView = Work & {
   images?: string[];
 };
 
-const pad = (n: number) => String(n).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, "0");
 
 // 다음 프로젝트로 이동할 때 컴포넌트를 새로 마운트해서 애니메이션을 처음부터 재생
 export default function WorkDetail() {
@@ -34,35 +34,41 @@ function Detail({ slug }: { slug?: string }) {
       if (!work) return;
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const q = gsap.utils.selector(root);
 
         // 전환 막이 걷히기 시작하는 시점(약 0.8초)에 맞춰 인트로 시작
-        gsap.from(q('[data-title]'), { yPercent: 110, duration: 1.2, ease: 'expo.out', delay: 0.8 });
-        gsap.from(q('[data-fade]'), { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 1.0 });
-        gsap.from(q('[data-frame]'), { clipPath: 'inset(100% 0 0 0)', duration: 1.2, ease: 'expo.inOut', delay: 1.1 });
+        gsap.from(q("[data-title]"), { yPercent: 110, duration: 1.2, ease: "expo.out", delay: 0.8 });
+        gsap.from(q("[data-fade]"), {
+          y: 24,
+          opacity: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.08,
+          delay: 1.0,
+        });
+        gsap.from(q("[data-frame]"), { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "expo.inOut", delay: 1.1 });
 
         // 대표 이미지 패럴랙스
-        q('[data-parallax]').forEach((img) => {
+        q("[data-parallax]").forEach((img) => {
           gsap.fromTo(
             img,
             { yPercent: -8 },
             {
               yPercent: 8,
-              ease: 'none',
-              scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+              ease: "none",
+              scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
             },
           );
         });
 
         // 아래 섹션은 화면에 들어올 때 순서대로 등장
-        const items = q('[data-reveal]');
+        const items = q("[data-reveal]");
         gsap.set(items, { y: 40, opacity: 0 });
         ScrollTrigger.batch(items, {
-          start: 'top 90%',
+          start: "top 90%",
           once: true,
-          onEnter: (els) =>
-            gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.1 }),
+          onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.1 }),
         });
       });
 
@@ -83,10 +89,10 @@ function Detail({ slug }: { slug?: string }) {
   }
 
   const meta = [
-    ['Year', String(work.year)],
-    ['Category', work.category],
-    ['Period', work.period],
-    ['Role', work.role],
+    ["Year", String(work.year)],
+    ["Category", work.category],
+    ["Period", work.period],
+    ["Role", work.role],
   ];
 
   return (
@@ -95,7 +101,7 @@ function Detail({ slug }: { slug?: string }) {
         <TransitionLink to="/" className={s.logo}>
           nhw
         </TransitionLink>
-        <TransitionLink to="/" className={s.back}>
+        <TransitionLink to="/#works" className={s.back}>
           ← Back
         </TransitionLink>
       </div>

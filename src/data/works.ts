@@ -63,7 +63,7 @@ export const works: Work[] = [
     period: "1개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
     thumb: "/works/nia.png",
-    url: "",
+    url: "https://leaderboard.aihub.or.kr/",
   },
   {
     slug: "miryang-smartfarm",
@@ -83,11 +83,11 @@ export const works: Work[] = [
     desc: "홈페이지",
     year: 2026,
     category: "Publishing",
-    stack: ["React", "TypeScript", "SCSS"],
+    stack: ["React", "TypeScript", "Tailwind CSS"],
     period: "2주",
     role: "개인 프로젝트 (연습, 퍼블리싱)",
     thumb: "/works/minimal-life.png",
-    url: "",
+    url: "https://hrin1.github.io/furniture-shop/",
   },
   {
     slug: "deri",

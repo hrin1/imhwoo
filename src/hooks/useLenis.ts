@@ -7,10 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 let instance: Lenis | null = null;
 
-// 관성 스크롤 중이어도 즉시 맨 위로 (Lenis가 꺼져 있으면 네이티브 스크롤)
 export const scrollToTop = () => {
   if (instance) instance.scrollTo(0, { immediate: true, force: true });
   else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+};
+
+export const scrollToTarget = (selector: string) => {
+  if (instance) instance.scrollTo(selector, { immediate: true, force: true });
+  else document.querySelector(selector)?.scrollIntoView({ behavior: "instant" });
 };
 
 export const useLenis = (options?: LenisOptions) => {
