@@ -11,6 +11,8 @@ export interface Work {
   role: string;
   thumb: string;
   url?: string;
+  overview?: string; 
+  images?: string[]; 
 }
 
 // 최신순. year(2026)는 임시값이라 실제 연도로 수정 필요

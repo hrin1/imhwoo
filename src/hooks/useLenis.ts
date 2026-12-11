@@ -5,6 +5,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let instance: Lenis | null = null;
+
+// 관성 스크롤 중이어도 즉시 맨 위로 (Lenis가 꺼져 있으면 네이티브 스크롤)
+export const scrollToTop = () => {
+  if (instance) instance.scrollTo(0, { immediate: true, force: true });
+  else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+};
+
 export const useLenis = (options?: LenisOptions) => {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -20,6 +28,7 @@ export const useLenis = (options?: LenisOptions) => {
       ...options,
     });
     lenisRef.current = lenis;
+    instance = lenis;
 
     // Lenis 스크롤 → ScrollTrigger 동기화
     lenis.on("scroll", ScrollTrigger.update);
@@ -33,6 +42,7 @@ export const useLenis = (options?: LenisOptions) => {
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      instance = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

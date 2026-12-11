@@ -5,20 +5,29 @@ import Hero from "@/components/Hero";
 import WorkList from "@/components/WorkList";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-// import { useLenis } from '@/hooks/useLenis';
 
-// 새로고침 전까지는 다른 페이지를 다녀와도 프리로더를 다시 보여주지 않음
-let preloaderPlayed = false;
+const KEY = "preloader-played";
 
-const shouldSkip = () => preloaderPlayed || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasPlayed = () => {
+  try {
+    return sessionStorage.getItem(KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+const shouldSkip = () => hasPlayed() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Home() {
-  // useLenis();
   const [showPreloader, setShowPreloader] = useState(() => !shouldSkip());
   const [ready, setReady] = useState(() => shouldSkip());
 
   const handleDone = () => {
-    preloaderPlayed = true;
+    try {
+      sessionStorage.setItem(KEY, "1");
+    } catch {
+      /* 저장소를 못 쓰는 환경이면 무시 */
+    }
     setShowPreloader(false);
   };
 

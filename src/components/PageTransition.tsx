@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useLayoutEffect,
   useRef,
   type AnchorHTMLAttributes,
   type MouseEvent,
@@ -22,6 +23,15 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const cover = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const busy = useRef(false);
+  const prevPath = useRef(pathname);
+
+  // 경로가 바뀌면 항상 맨 위에서 시작 (일반 Link, 뒤로 가기 포함)
+  // 첫 마운트(새로고침)는 건너뛰어서 브라우저의 스크롤 복원은 그대로 둠
+  useLayoutEffect(() => {
+    if (prevPath.current === pathname) return;
+    prevPath.current = pathname;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
 
   const go = useCallback<Go>(
     (to, label = '') => {
@@ -33,7 +43,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       if (reduce || !el || !tx) {
         navigate(to);
-        window.scrollTo(0, 0);
         return;
       }
 
@@ -47,10 +56,9 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         .set(tx, { opacity: 0, y: 24 })
         .to(el, { yPercent: 0, duration: 0.8, ease: 'expo.inOut' })
         .to(tx, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.35')
-        // 2) 덮인 상태에서 라우트 교체
+        // 2) 덮인 상태에서 라우트 교체 (스크롤 초기화는 위 useLayoutEffect가 처리)
         .add(() => {
           navigate(to);
-          window.scrollTo(0, 0);
         })
         // 3) 새 페이지가 마운트될 시간 + 이름 노출 후 막이 위로 걷힘
         .to(tx, { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in' }, '+=0.5')

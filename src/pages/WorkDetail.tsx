@@ -3,11 +3,17 @@ import { useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { works } from '@/data/works';
+import { works, type Work } from '@/data/works';
 import { TransitionLink } from '@/components/PageTransition';
 import s from './WorkDetail.module.scss';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+// works.ts의 Work에 아직 없는 선택 필드. Work에 추가하면 이 타입은 삭제해도 됨
+type WorkView = Work & {
+  overview?: string;
+  images?: string[];
+};
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -20,7 +26,7 @@ export default function WorkDetail() {
 function Detail({ slug }: { slug?: string }) {
   const root = useRef<HTMLElement>(null);
   const index = works.findIndex((w) => w.slug === slug);
-  const work = works[index];
+  const work: WorkView | undefined = works[index];
   const next = works[(index + 1) % works.length];
 
   useGSAP(

@@ -71,6 +71,7 @@
   left: 0;
   white-space: nowrap;
   color: $accent;
+  padding-right: 0.06em;
 
   &:not(:first-child) { opacity: 0; } // JS가 준비되기 전에는 첫 단어만 보임
 }
