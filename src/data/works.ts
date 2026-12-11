@@ -11,9 +11,12 @@ export interface Work {
   role: string;
   thumb: string;
   url?: string;
-  overview?: string; 
-  images?: string[]; 
+  overview?: string;
+  images?: string[];
 }
+
+// GitHub Pages(/imhwoo/)에서도 public 폴더 이미지를 찾도록 base 경로를 붙임
+const img = (name: string) => `${import.meta.env.BASE_URL}works/${name}`;
 
 // 최신순. year(2026)는 임시값이라 실제 연도로 수정 필요
 export const works: Work[] = [
@@ -26,7 +29,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript"],
     period: "1개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/hemp.png",
+    thumb: img("hemp.png"),
     url: "",
   },
   {
@@ -38,7 +41,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript", "SCSS"],
     period: "1개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/yujin-smrc.png",
+    thumb: img("yujin-smrc.png"),
     url: "",
   },
   {
@@ -50,7 +53,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript", "Tailwind CSS"],
     period: "2개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/yujin-smrc-pr.png",
+    thumb: img("yujin-smrc-pr.png"),
     url: "",
   },
   {
@@ -62,7 +65,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript", "SCSS"],
     period: "1개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/nia.png",
+    thumb: img("nia.png"),
     url: "https://leaderboard.aihub.or.kr/",
   },
   {
@@ -74,7 +77,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript", "SCSS"],
     period: "4개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/miryang-smartfarm.png",
+    thumb: img("miryang-smartfarm.png"),
     url: "",
   },
   {
@@ -86,7 +89,7 @@ export const works: Work[] = [
     stack: ["React", "TypeScript", "Tailwind CSS"],
     period: "2주",
     role: "개인 프로젝트 (연습, 퍼블리싱)",
-    thumb: "/works/minimal-life.png",
+    thumb: img("minimal-life.png"),
     url: "https://hrin1.github.io/furniture-shop/",
   },
   {
@@ -98,7 +101,7 @@ export const works: Work[] = [
     stack: ["PHP", "그누보드"],
     period: "1개월",
     role: "1인 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/deri.png",
+    thumb: img("deri.png"),
     url: "http://www.deri.or.kr",
   },
   {
@@ -110,7 +113,7 @@ export const works: Work[] = [
     stack: ["PHP", "그누보드", "jQuery", "JavaScript"],
     period: "4개월",
     role: "3인 프로젝트 (홈페이지 전반 jQuery·JavaScript, 서브페이지 퍼블리싱)",
-    thumb: "/works/bgcf.png",
+    thumb: img("bgcf.png"),
     url: "https://www.bgcf.or.kr/",
   },
   {
@@ -122,7 +125,7 @@ export const works: Work[] = [
     stack: ["PHP", "fullpage.js", "그누보드"],
     period: "1개월",
     role: "1인 프로젝트 (디자인, 퍼블리싱)",
-    thumb: "/works/scisp.png",
+    thumb: img("scisp.png"),
     url: "http://scisp.co.kr",
   },
 ];
