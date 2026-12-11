@@ -1,0 +1,289 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  min-height: 100svh;
+  padding-top: 120px;
+
+  @include mobile {
+    padding-top: 96px;
+  }
+}
+
+// 상단 바: 홈 Header와 같은 스타일
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px $gutter;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+
+  @include mobile {
+    height: 64px;
+    padding: 0 $gutter-m;
+  }
+}
+
+.logo,
+.back {
+  pointer-events: auto;
+  font-family: $font-en;
+}
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.back {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+// ── 타이틀 영역 ──
+.hero {
+  padding: 40px $gutter 0;
+
+  @include mobile {
+    padding: 24px $gutter-m 0;
+  }
+}
+
+.no {
+  margin-bottom: 24px;
+  font-family: $font-en;
+  font-size: 14px;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: $font-en;
+  font-weight: 700;
+  font-size: clamp(44px, 9vw, 160px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+// 글자가 아래 마스크 밖에서 올라오는 효과 (descender 잘림 방지 여백 포함)
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+
+  > span {
+    display: block;
+  }
+}
+
+.desc {
+  max-width: 640px;
+  margin-top: 32px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.5;
+  color: $muted;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 32px;
+  padding: 14px 24px;
+  border: 1px solid $text;
+  border-radius: 999px;
+  font-family: $font-en;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.3s, color 0.3s;
+}
+
+@include hover-device {
+  .visit:hover {
+    background: $text;
+    color: #fff;
+  }
+}
+
+// ── 메타 정보 ──
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  gap: 24px;
+  margin: 80px $gutter 0;
+  padding-top: 24px;
+  border-top: 1px solid $line;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    margin: 56px $gutter-m 0;
+  }
+}
+
+.metaItem {
+  dt {
+    margin-bottom: 8px;
+    font-family: $font-en;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+  dd {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+// ── 대표 이미지 ──
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: 64px $gutter 0;
+  border-radius: 4px;
+  background: $surface;
+
+  @include mobile {
+    aspect-ratio: 4 / 3;
+    margin: 40px $gutter-m 0;
+  }
+}
+
+.img {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 120%; // yPercent ±8 이동분 여유
+  object-fit: cover;
+  object-position: top;
+  will-change: transform;
+}
+
+// ── 본문 섹션 (About과 같은 1 : 3 그리드) ──
+.section {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 40px;
+  padding: 160px $gutter 0;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @include mobile {
+    padding: 100px $gutter-m 0;
+  }
+}
+
+.label {
+  font-family: $font-en;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: clamp(24px, 3vw, 48px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  li {
+    padding: 10px 20px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    font-family: $font-en;
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
+
+// ── 추가 화면 ──
+.shots {
+  display: grid;
+  gap: 24px;
+  padding: 160px $gutter 0;
+
+  @include mobile {
+    gap: 16px;
+    padding: 100px $gutter-m 0;
+  }
+}
+
+.shot img {
+  border-radius: 4px;
+}
+
+// ── 다음 프로젝트 ──
+.next {
+  display: block;
+  margin-top: 160px;
+  padding: 96px $gutter 120px;
+  border-top: 1px solid $line;
+
+  @include mobile {
+    margin-top: 100px;
+    padding: 64px $gutter-m 80px;
+  }
+}
+
+.nextLabel {
+  display: block;
+  margin-bottom: 24px;
+  font-family: $font-en;
+  font-size: 14px;
+  font-weight: 600;
+  color: $muted;
+}
+
+.nextTitle {
+  display: block;
+  font-family: $font-en;
+  font-weight: 700;
+  font-size: clamp(40px, 8vw, 140px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  transition: color 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nextMeta {
+  display: block;
+  margin-top: 20px;
+  font-size: 16px;
+  color: $muted;
+}
+
+@include hover-device {
+  .next:hover .nextTitle {
+    color: $accent;
+    transform: translateX(16px);
+  }
+}
+
+.notFound {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  min-height: 100svh;
+  text-align: center;
+}

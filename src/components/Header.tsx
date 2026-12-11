@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import s from './Header.module.scss';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import s from "./Header.module.scss";
 
 interface HeaderProps {
   isLoaded: boolean;
@@ -12,7 +12,7 @@ const Header = ({ isLoaded }: HeaderProps) => {
   useEffect(() => {
     if (!isLoaded || !headerRef.current) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
       if (reduceMotion) {
@@ -23,7 +23,7 @@ const Header = ({ isLoaded }: HeaderProps) => {
       gsap.fromTo(
         headerRef.current,
         { yPercent: -100, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }
+        { yPercent: 0, opacity: 1, duration: 0.9, delay: 0.7, ease: "power3.out" },
       );
     }, headerRef);
 

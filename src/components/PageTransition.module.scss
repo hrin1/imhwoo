@@ -1,0 +1,23 @@
+@use '../styles/variables' as *;
+
+// 초기 위치는 CSS가 아니라 GSAP이 담당 (transform 충돌 방지)
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: $text;
+  color: #fff;
+  visibility: hidden;
+}
+
+.label {
+  padding: 0 $gutter;
+  font-family: $font-en;
+  font-weight: 700;
+  font-size: clamp(32px, 6vw, 96px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-align: center;
+}
