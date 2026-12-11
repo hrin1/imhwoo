@@ -78,7 +78,7 @@ export const works: Work[] = [
     period: "4개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
     thumb: img("miryang-smartfarm.png"),
-    url: "",
+    url: "https://smartfarm.gyeongnam.go.kr/",
   },
   {
     slug: "minimal-life",
