@@ -42,18 +42,19 @@ export default function Hero({ ready }: Props) {
 
       if (!ready) {
         gsap.set(chars, { yPercent: 110 });
-        gsap.set(fades, { y: 24, opacity: 0 });
+        gsap.set(fades, { y: 16, opacity: 0 });
         primed.current = true;
         return;
       }
 
-      if (primed.current) {
-        gsap.to(chars, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.05 });
-        gsap.to(fades, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.6 });
-      } else {
-        gsap.from(chars, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05, delay: 0.2 });
-        gsap.from(fades, { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.9 });
+      const delay = primed.current ? 0 : 0.2;
+      if (!primed.current) {
+        gsap.set(chars, { yPercent: 110 });
+        gsap.set(fades, { y: 16, opacity: 0 });
       }
+
+      gsap.to(chars, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.05, delay });
+      gsap.to(fades, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: delay + 0.7 });
     },
     { scope: root, dependencies: [ready] },
   );
@@ -127,36 +128,44 @@ export default function Hero({ ready }: Props) {
   return (
     <section ref={root} id="top" className={s.hero}>
       <HeroParticles className={s.canvas} />
-      <h1
-        className={s.title}
-        aria-label="I design and build experiences, interfaces, connections and solutions."
-      >
-        <span className={s.line} aria-hidden="true">
-          <Chars text="DESIGN" />
-        </span>
-        <span className={s.line} aria-hidden="true">
-          <Chars text="& BUILD" />
-        </span>
-        <span className={s.line} aria-hidden="true">
-          <span className={`${s.char} ${s.paren}`}>(</span>
-          <span ref={slotRef} className={`${s.char} ${s.slot}`}>
-            {WORDS.map((w) => (
-              <span key={w} className={s.word}>
-                {w}
-              </span>
-            ))}
-          </span>
-          <span className={`${s.char} ${s.paren}`}>)</span>
-        </span>
-      </h1>
 
-      <div className={s.bottom}>
-        <p className={`${s.role} ${s.fade}`}>Web Designer &amp; Publisher</p>
-        <p className={`${s.meta} ${s.fade}`}>
-          Nam Hyunwoo
-          <br />
-          Portfolio {new Date().getFullYear()}
-        </p>
+      <div className={s.stage}>
+        <h1
+          className={s.title}
+          aria-label="I design and build experiences, interfaces, connections and solutions."
+        >
+          <span className={s.line} aria-hidden="true">
+            <Chars text="DESIGN" />
+          </span>
+          <span className={s.line} aria-hidden="true">
+            <Chars text="& BUILD" />
+          </span>
+          <span className={s.line} aria-hidden="true">
+            <span className={`${s.char} ${s.paren}`}>(</span>
+            <span ref={slotRef} className={`${s.char} ${s.slot}`}>
+              {WORDS.map((w) => (
+                <span key={w} className={s.word}>
+                  {w}
+                </span>
+              ))}
+            </span>
+            <span className={`${s.char} ${s.paren}`}>)</span>
+          </span>
+        </h1>
+
+        <div className={s.aside}>
+          <p className={`${s.who} ${s.fade}`} lang="en">
+            <strong>Nam Hyunwoo</strong>
+            <span>Web Designer &amp; Publisher</span>
+          </p>
+
+          <a className={`${s.scroll} ${s.fade}`} href="#works" lang="en">
+            Works
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
   );

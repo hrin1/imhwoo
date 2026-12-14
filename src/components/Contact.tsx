@@ -44,7 +44,7 @@ export default function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${EMAIL}`; // 복사 권한이 없으면 메일 앱으로
+      window.location.href = `mailto:${EMAIL}`; 
     }
   };
 
@@ -57,9 +57,6 @@ export default function Contact() {
           <br />
           together<span className={s.dot}>.</span>
         </h2>
-        <p className={s.lead}>
-          작은 생각도 세심하게 다루고, 디자인과 기술 사이의 균형을 통해 진짜 사용자 경험을 완성합니다.
-        </p>
 
         <div className={s.mail}>
           <div ref={wrap} className={s.magnet}>
