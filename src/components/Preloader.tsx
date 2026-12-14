@@ -38,29 +38,14 @@ export default function Preloader({ onExit, onDone }: Props) {
       const fit = () => {
         const w = word.current;
         const st = stage.current;
-        // 단어가 화면 폭에 맞게 자동으로 크기 조정
-        const fit = () => {
-          const w = word.current;
-          const st = stage.current;
+        if (!w || !st) return;
 
-          if (!w || !st) return;
+        // 100px 기준으로 실제 글자 폭을 측정
+        w.style.fontSize = "100px";
+        const textWidth = w.getBoundingClientRect().width;
 
-          // 실제 글자 너비를 측정하기 위한 초기 크기
-          w.style.fontSize = "100px";
-          w.style.width = "max-content";
-          w.style.whiteSpace = "nowrap";
-
-          const textWidth = w.getBoundingClientRect().width;
-          const availableWidth = st.clientWidth * 0.94;
-
-          // 가로 및 세로 기준으로 최종 글자 크기 계산
-          const widthRatio = availableWidth / textWidth;
-          const heightLimit = window.innerHeight * 0.42;
-
-          const size = Math.min(100 * widthRatio, heightLimit);
-
-          w.style.fontSize = `${size}px`;
-        };
+        const size = Math.min((100 * st.clientWidth * 0.94) / textWidth, window.innerHeight * 0.42);
+        w.style.fontSize = `${size}px`;
       };
       fit();
       document.fonts.ready.then(() => alive && fit());
