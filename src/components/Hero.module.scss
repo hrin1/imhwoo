@@ -48,7 +48,7 @@
   }
 
   @include mobile {
-    --title-size: 9.2vw;
+    --title-size: 11.2vw;
   }
 }
 
@@ -131,7 +131,11 @@
   }
 
   @media (max-width: 1279px) {
-    align-self: flex-end;
     padding-bottom: 0;
+  }
+
+  @include tablet {
+    align-items: flex-start;
+    gap: 8px;
   }
 }

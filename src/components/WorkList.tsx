@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,7 +20,8 @@ export default function WorkList() {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // 핀 고정 패럴랙스는 PC에서만. 1024px 미만은 CSS 카드 스택
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
         const frames = q('[data-frame]');
         const imgs = q('[data-img]');
         const infos = q('[data-info]');
@@ -81,6 +82,7 @@ export default function WorkList() {
             to={`/works/${w.slug}`}
             className={`${s.panel} ${i === active ? s.live : ''}`}
             data-cursor="view"
+            style={{ '--i': i } as CSSProperties}
           >
             <div className={s.info} data-info>
               <span className={s.no}>
