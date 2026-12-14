@@ -127,7 +127,7 @@ export const works: Work[] = [
     period: "2개월",
     role: "팀 프로젝트 (디자인, 퍼블리싱)",
     thumb: img("modu-corpus.png"),
-    url: "",
+    url: "https://kli.korean.go.kr/?lang=ko",
   },
   {
     slug: "minimal-life",

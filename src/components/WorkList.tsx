@@ -83,7 +83,7 @@ export default function WorkList() {
             data-cursor="view"
           >
             <div className={s.frame} data-frame>
-              <img src={w.images?.[0] ?? w.thumb} alt={`${w.title} 프로젝트 대표 이미지`} className={s.img} data-img />
+              <img src={w.thumb} alt={`${w.title} 프로젝트 대표 이미지`} className={s.img} data-img />
             </div>
 
             <div className={s.info} data-info>

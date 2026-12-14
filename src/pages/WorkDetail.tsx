@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { works, type Work } from "@/data/works";
 import { TransitionLink } from "@/components/PageTransition";
 import s from "./WorkDetail.module.scss";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -119,11 +120,16 @@ function Detail({ slug }: { slug?: string }) {
           {work.desc}
         </p>
         {work.url ? (
-          <a href={work.url} className={s.link} target="_blank" rel="noreferrer">
+          <a href={work.url} className={s.link} target="_blank" rel="noreferrer" data-fade>
             사이트 바로가기
+            <ArrowUpRightIcon aria-hidden="true" />
           </a>
         ) : (
-          work.linkNote && <p className={s.linkNote}>{work.linkNote}</p>
+          work.linkNote && (
+            <p className={s.linkNote} data-fade>
+              {work.linkNote}
+            </p>
+          )
         )}
       </header>
 
@@ -163,12 +169,17 @@ function Detail({ slug }: { slug?: string }) {
       </section>
 
       {work.images && work.images.length > 0 && (
-        <section className={s.shots}>
-          {work.images.map((src, i) => (
-            <figure key={src} className={s.shot} data-reveal>
-              <img src={src} alt={`${work.title} 화면 ${i + 1}`} loading="lazy" />
-            </figure>
-          ))}
+        <section className={s.section}>
+          <h2 className={s.label} data-reveal>
+            Detail
+          </h2>
+          <div className={s.shots}>
+            {work.images.map((src, i) => (
+              <figure key={src} className={s.shot} data-reveal>
+                <img src={src} alt={`${work.title} 화면 ${i + 1}`} width={1920} height={1080} loading="lazy" />
+              </figure>
+            ))}
+          </div>
         </section>
       )}
 
