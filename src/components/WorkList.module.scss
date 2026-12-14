@@ -91,6 +91,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   object-position: top center;
 }
 
@@ -147,15 +148,17 @@
   }
 }
 
-// 모션 최소화 · 태블릿 · 모바일: 핀 없이 세로로 나열
+// 모션 최소화 · 태블릿 · 모바일: 이미지 아래에 정보를 두는 카드 목록
 @mixin stacked {
   .section {
     height: auto;
+    overflow: visible;
+    padding-bottom: 80px;
   }
 
   .head {
     position: static;
-    margin: 0 $gutter 24px;
+    margin: 0 $gutter 32px;
     padding-top: 80px;
   }
 
@@ -167,13 +170,62 @@
     position: static;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 56px;
+    padding: 0 $gutter;
   }
 
   .panel {
-    position: relative;
-    height: 80svh;
+    position: static;
+    display: block;
     pointer-events: auto;
+  }
+
+  .frame {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .info {
+    position: static;
+    max-width: none;
+    padding-top: 16px;
+  }
+
+  .no {
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: rgb(255 255 255 / 56%);
+  }
+
+  .title {
+    font-size: clamp(22px, 6vw, 40px);
+  }
+
+  .overview {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 72%);
+
+    span {
+      display: inline;
+
+      & + span::before {
+        content: " ";
+      }
+    }
+  }
+
+  .meta {
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgb(255 255 255 / 56%);
   }
 }
 
@@ -188,13 +240,7 @@
     margin-inline: $gutter-m;
   }
 
-  .info {
-    left: $gutter-m;
-    bottom: 24px;
-    max-width: calc(100% - #{$gutter-m} * 2);
-  }
-
-  .title {
-    font-size: clamp(24px, 7vw, 40px);
+  .body {
+    padding-inline: $gutter-m;
   }
 }
