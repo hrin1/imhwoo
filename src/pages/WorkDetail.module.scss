@@ -147,28 +147,23 @@
 
 // ── 대표 이미지 ──
 .frame {
-  position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  margin: 64px $gutter 0;
+  width: calc(100% - #{$gutter} * 2);
+  max-width: 1920px; // 원본보다 커지지 않게
+  margin: 64px auto 0;
   border-radius: 4px;
   background: $surface;
 
   @include mobile {
-    aspect-ratio: 4 / 3;
-    margin: 40px $gutter-m 0;
+    width: calc(100% - #{$gutter-m} * 2);
+    margin-top: 40px;
   }
 }
 
 .img {
-  position: absolute;
-  left: 0;
-  top: -10%;
+  display: block;
   width: 100%;
-  height: 120%; // yPercent ±8 이동분 여유
-  object-fit: cover;
-  object-position: top;
-  will-change: transform;
+  height: auto;
 }
 
 // ── 본문 섹션 (About과 같은 1 : 3 그리드) ──
@@ -286,4 +281,11 @@
   gap: 24px;
   min-height: 100svh;
   text-align: center;
+}
+
+.linkNote {
+  line-height: 1.6;
+  color: $muted;
+  word-break: keep-all;
+  margin-top: 16px;
 }

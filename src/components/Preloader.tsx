@@ -9,7 +9,7 @@ interface Props {
   onDone: () => void; // 완전히 끝난 뒤 (언마운트)
 }
 
-const WORD = "HYUNWOO"; // 화면 폭에 맞춰 자동으로 크기가 조정됨
+const WORD = "PORTFOLIO"; // 화면 폭에 맞춰 자동으로 크기가 조정됨
 const MIN_TIME = 3.2; // 로딩 연출의 최소 시간(초)
 const YEAR = new Date().getFullYear();
 
@@ -38,10 +38,29 @@ export default function Preloader({ onExit, onDone }: Props) {
       const fit = () => {
         const w = word.current;
         const st = stage.current;
-        if (!w || !st) return;
-        w.style.fontSize = "100px";
-        const size = Math.min((100 * st.clientWidth) / w.scrollWidth, window.innerHeight * 0.42);
-        w.style.fontSize = `${size}px`;
+        // 단어가 화면 폭에 맞게 자동으로 크기 조정
+        const fit = () => {
+          const w = word.current;
+          const st = stage.current;
+
+          if (!w || !st) return;
+
+          // 실제 글자 너비를 측정하기 위한 초기 크기
+          w.style.fontSize = "100px";
+          w.style.width = "max-content";
+          w.style.whiteSpace = "nowrap";
+
+          const textWidth = w.getBoundingClientRect().width;
+          const availableWidth = st.clientWidth * 0.94;
+
+          // 가로 및 세로 기준으로 최종 글자 크기 계산
+          const widthRatio = availableWidth / textWidth;
+          const heightLimit = window.innerHeight * 0.42;
+
+          const size = Math.min(100 * widthRatio, heightLimit);
+
+          w.style.fontSize = `${size}px`;
+        };
       };
       fit();
       document.fonts.ready.then(() => alive && fit());
@@ -89,7 +108,13 @@ export default function Preloader({ onExit, onDone }: Props) {
       });
 
       const finish = safe(() => {
-        gsap.to(progress, { v: 100, duration: MIN_TIME * 0.25, ease: "power2.out", onUpdate: render, onComplete: exit });
+        gsap.to(progress, {
+          v: 100,
+          duration: MIN_TIME * 0.25,
+          ease: "power2.out",
+          onUpdate: render,
+          onComplete: exit,
+        });
       });
 
       gsap.to(progress, {

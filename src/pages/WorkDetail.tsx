@@ -118,10 +118,12 @@ function Detail({ slug }: { slug?: string }) {
         <p className={s.desc} data-fade>
           {work.desc}
         </p>
-        {work.url && (
-          <a href={work.url} target="_blank" rel="noopener noreferrer" className={s.visit} data-fade>
-            Visit site ↗
+        {work.url ? (
+          <a href={work.url} className={s.link} target="_blank" rel="noreferrer">
+            사이트 바로가기
           </a>
+        ) : (
+          work.linkNote && <p className={s.linkNote}>{work.linkNote}</p>
         )}
       </header>
 
