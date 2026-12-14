@@ -67,17 +67,11 @@ export default function Hero({ ready }: Props) {
       const words = Array.from(slot.children) as HTMLElement[];
       const fit = () => gsap.set(slot, { width: words[idx.current].offsetWidth });
 
-      let dead = false;
-      fit();
-      document.fonts.ready.then(() => {
-        if (!dead) fit();
-      });
-      window.addEventListener('resize', fit);
+      // 웹폰트 적용·리사이즈로 단어 크기가 바뀔 때마다 다시 맞춘다
+      const observer = new ResizeObserver(fit);
+      words.forEach((word) => observer.observe(word));
 
-      return () => {
-        dead = true;
-        window.removeEventListener('resize', fit);
-      };
+      return () => observer.disconnect();
     },
     { scope: root },
   );
@@ -153,7 +147,7 @@ export default function Hero({ ready }: Props) {
           </span>
         </h1>
 
-        <div className={s.aside}>
+        <div className={s.info}>
           <p className={`${s.who} ${s.fade}`} lang="en">
             <strong>Nam Hyunwoo</strong>
             <span>Web Designer &amp; Publisher</span>

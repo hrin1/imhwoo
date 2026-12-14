@@ -5,9 +5,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   min-height: 100svh;
-  padding: 100px $gutter 40px;
+  padding: 96px $gutter 64px;
+  background: #000;
 
   @include mobile {
     padding: 88px $gutter-m 24px;
@@ -24,18 +25,19 @@
 // ── 타이틀 ──
 .stage {
   position: relative;
+  z-index: 60; // 배경 선(50)보다 위: 선이 글자를 가르지 않음
 }
 
 .title {
   margin: 0;
   font-family: $font-en;
   font-weight: 800;
-  font-size: clamp(40px, min(10.5vw, 22svh), 200px);
+  font-size: clamp(40px, min(9.5vw, 22svh), 200px);
   letter-spacing: -0.045em;
   line-height: 1;
 
   @include mobile {
-    font-size: 10.5vw;
+    font-size: 9.2vw;
   }
 }
 
@@ -46,7 +48,17 @@
   margin-bottom: -0.08em;
 }
 
+// & BUILD는 두 번째 선에서 시작
+.line:nth-child(2) {
+  padding-left: calc(100% / 3 + 16px);
+
+  @include mobile {
+    padding-left: 0;
+  }
+}
+
 .char {
+  flex-shrink: 0;
   display: block;
   color: #fff;
 }
@@ -78,67 +90,62 @@
   }
 }
 
-// ── 타이틀 옆 정보: DESIGN 윗선 ~ & BUILD 밑선에 맞춤 ──
-.aside {
-  position: absolute;
-  top: 4.67%;
-  right: 0;
-  height: 57.33%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
+// ── 정보: 타이틀의 빈칸을 그리드에 맞춰 채움 ──
+.info {
   color: #fff;
-  text-align: right;
 
   @include mobile {
-    position: static;
-    flex-direction: row;
-    height: auto;
-    margin-top: 32px;
-    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 40px;
   }
 }
 
+// 2행 1열: & BUILD 밑선에 정렬
 .who {
-  margin: 0;
+  position: absolute;
+  top: 38%;
+  left: 0;
+  height: 24%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
   font-family: $font-en;
-  line-height: 1.4;
+  line-height: 1;
 
   strong {
-    display: block;
-    font-size: 24px;
+    font-size: clamp(16px, 1.6vw, 28px);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   span {
-    display: block;
-    font-size: 15px;
+    font-size: clamp(13px, 1vw, 16px);
     color: rgba(#fff, 0.6);
   }
 
   @include mobile {
-    strong {
-      font-size: 16px;
-      letter-spacing: 0;
-    }
-
-    span {
-      font-size: 13px;
-    }
+    position: static;
+    height: auto;
+    gap: 8px;
   }
 }
 
+// 1행 3열: 네 번째 칸 선에 맞추고 DESIGN 밑선에 정렬
 .scroll {
+  position: absolute;
+  bottom: 71.33%;
+  left: calc(200% / 3 + 32px);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: $font-en;
-  font-size: 18px;
+  font-size: clamp(16px, 1.2vw, 20px);
   font-weight: 600;
   line-height: 1;
-  color: #fff;
 
   &:focus-visible {
     outline: 2px solid $accent;
@@ -146,8 +153,8 @@
   }
 
   @include mobile {
+    position: static;
     min-height: 44px;
-    font-size: 16px;
   }
 }
 
