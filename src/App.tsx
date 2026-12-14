@@ -12,7 +12,6 @@ export default function App() {
   return (
     <PageTransitionProvider>
       <CustomCursor />
-      <div className="grid-lines" aria-hidden="true" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/works/:slug" element={<WorkDetail />} />

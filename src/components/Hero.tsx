@@ -65,7 +65,11 @@ export default function Hero({ ready }: Props) {
       const slot = slotRef.current;
       if (!slot) return;
       const words = Array.from(slot.children) as HTMLElement[];
-      const fit = () => gsap.set(slot, { width: words[idx.current].offsetWidth });
+      const fit = () => {
+        // 측정값이 0이면 덮어쓰지 않고 CSS 기본 폭을 그대로 둔다
+        const width = words[idx.current].offsetWidth;
+        if (width) gsap.set(slot, { width });
+      };
 
       // 웹폰트 적용·리사이즈로 단어 크기가 바뀔 때마다 다시 맞춘다
       const observer = new ResizeObserver(fit);
@@ -147,19 +151,10 @@ export default function Hero({ ready }: Props) {
           </span>
         </h1>
 
-        <div className={s.info}>
-          <p className={`${s.who} ${s.fade}`} lang="en">
-            <strong>Nam Hyunwoo</strong>
-            <span>Web Designer &amp; Publisher</span>
-          </p>
-
-          <a className={`${s.scroll} ${s.fade}`} href="#works" lang="en">
-            Works
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          </a>
-        </div>
+        <p className={`${s.who} ${s.fade}`} lang="en">
+          <strong>Nam Hyunwoo</strong>
+          <span>Web Designer &amp; Publisher</span>
+        </p>
       </div>
     </section>
   );
