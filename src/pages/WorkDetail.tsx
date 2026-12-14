@@ -54,9 +54,10 @@ function Detail({ slug }: { slug?: string }) {
         q("[data-parallax]").forEach((img) => {
           gsap.fromTo(
             img,
-            { yPercent: -8 },
+            { yPercent: -4, scale: 1.09 },
             {
-              yPercent: 8,
+              yPercent: 4,
+              scale: 1.09,
               ease: "none",
               scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
             },
