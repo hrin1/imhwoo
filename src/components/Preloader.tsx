@@ -125,7 +125,7 @@ export default function Preloader({ onExit, onDone }: Props) {
     <div ref={root} className={s.preloader} role="status" aria-label="로딩 중">
       <header className={s.top} data-chrome>
         <span>Nam Hyunwoo</span>
-        <span>Portfolio {YEAR}</span>
+        <span>{YEAR}</span>
       </header>
 
       <div ref={stage} className={s.stage}>
