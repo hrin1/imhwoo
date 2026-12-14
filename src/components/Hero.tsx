@@ -31,7 +31,7 @@ export default function Hero({ ready }: Props) {
   const root = useRef<HTMLElement>(null);
   const slotRef = useRef<HTMLSpanElement>(null);
   const primed = useRef(false);
-  const idx = useRef(0); // 현재 보이는 단어 번호
+  const idx = useRef(0); 
 
   // 1) 인트로: 프리로더 동안 숨겨 두었다가 ready가 되면 재생
   useGSAP(

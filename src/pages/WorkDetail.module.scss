@@ -10,7 +10,6 @@
   }
 }
 
-// 상단 바: 홈 Header와 같은 스타일
 .bar {
   position: fixed;
   top: 0;
@@ -46,7 +45,6 @@
   font-size: 14px;
 }
 
-// ── 타이틀 영역 ──
 .hero {
   padding: 40px $gutter 0;
 
@@ -71,7 +69,6 @@
   line-height: 1.05;
 }
 
-// 글자가 아래 마스크 밖에서 올라오는 효과 (descender 잘림 방지 여백 포함)
 .mask {
   display: block;
   overflow: hidden;

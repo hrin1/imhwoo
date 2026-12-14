@@ -43,10 +43,9 @@
   font-weight: 800;
   letter-spacing: -0.04em;
   white-space: nowrap;
-  font-size: 15.5vw; // JS가 정확한 크기로 덮어씀
+  font-size: 15.5vw; 
 }
 
-// 글자 하나마다 마스크: 아래에서 올라오고 위로 빠져나감
 .mask {
   display: block;
   overflow: hidden;
@@ -59,7 +58,6 @@
   will-change: transform;
 }
 
-// 하단: 라벨 / 진행 바 / 3자리 카운터
 .foot {
   display: grid;
   grid-template-columns: auto 1fr auto;

@@ -26,7 +26,7 @@
 .logo,
 .link {
   color: inherit;
-  pointer-events: auto; // 링크만 클릭 가능
+  pointer-events: auto; 
 }
 
 .logo {
@@ -52,7 +52,6 @@
   font-weight: 500;
   font-size: 14px;
 
-  // 호버 시 밑줄이 왼쪽에서 그려짐
   &::after {
     content: '';
     position: absolute;

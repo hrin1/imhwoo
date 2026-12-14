@@ -10,7 +10,7 @@ export default function Contact() {
   const btn = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
 
-  // 마그네틱: 고정된 wrapper에서 마우스를 읽고, 안쪽 버튼만 움직임
+  // 마그네틱: 고정된 wrapper에서 마우스를 읽고 안쪽 버튼만 움직임
   useGSAP(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const area = wrap.current;

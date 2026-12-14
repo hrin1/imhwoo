@@ -16,10 +16,8 @@ export interface Work {
   images?: string[];
 }
 
-// GitHub Pages(/imhwoo/)에서도 public 폴더 이미지를 찾도록 base 경로를 붙임
 const img = (name: string) => `${import.meta.env.BASE_URL}works/${name}`;
 
-// 최신순. year(2026)는 임시값이라 실제 연도로 수정 필요
 export const works: Work[] = [
   {
     slug: "hemp",

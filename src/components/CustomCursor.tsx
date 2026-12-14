@@ -5,8 +5,8 @@ import s from './CustomCursor.module.scss';
 
 export default function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<string | null>(null); // data-cursor="view" 위
-  const [link, setLink] = useState(false); // 일반 a, button 위
+  const [view, setView] = useState<string | null>(null); 
+  const [link, setLink] = useState(false); 
 
   useGSAP(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;

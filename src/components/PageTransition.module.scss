@@ -1,6 +1,5 @@
 @use '../styles/variables' as *;
 
-// 초기 위치는 CSS가 아니라 GSAP이 담당 (transform 충돌 방지)
 .cover {
   position: fixed;
   inset: 0;

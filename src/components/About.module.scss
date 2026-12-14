@@ -33,7 +33,7 @@
 
 .fill {
   display: inline-block;
-  padding: 0 0.04em 0.08em 0; // 글자 끝이 잘리지 않게
+  padding: 0 0.04em 0.08em 0;
   color: transparent;
   background-image:
     linear-gradient($text, $text),
@@ -109,7 +109,6 @@
     transition: opacity 0.3s ease;
   }
 
-  // 마우스를 올린 항목만 또렷하게
   @media (hover: hover) {
     &:hover li:not(:hover) { opacity: 0.25; }
   }

@@ -10,7 +10,6 @@
   padding: 96px $gutter 56px;
   background: #000;
 
-  // 파티클 위, 글자 아래에 깔리는 하단 그라데이션
   &::after {
     content: '';
     position: absolute;
@@ -91,12 +90,10 @@
   position: absolute;
   left: 0;
   top: 0;
-  // 음수 자간 때문에 마지막 글자가 잘리지 않도록 여백 확보
   padding-right: 0.06em;
   color: $accent;
   white-space: nowrap;
 
-  // 첫 단어는 흐름에 남겨서 JS가 없어도 슬롯 폭이 0이 되지 않게 한다
   &:first-child {
     position: relative;
     display: block;
@@ -108,7 +105,6 @@
   }
 }
 
-// ── 이름: 우측 하단 ──
 .who {
   flex-shrink: 0;
   display: flex;

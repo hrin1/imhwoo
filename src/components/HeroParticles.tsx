@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createRenderer } from './spring-choreography/renderer';
 
-/** 부모 섹션(position: relative)을 꽉 채우는 파티클 배경 */
 export default function HeroParticles({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
